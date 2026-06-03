@@ -1,0 +1,25 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+h2 {
+    color: blue;
+    text-align: center;
+    margin: 20px;
+}
+#mainHeader {
+    background-color: orange;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+.eventCard {
+    border: 2px solid gray;
+    padding: 15px;
+    margin: 20px;
+    background-color: lightyellow;
+}
+h3, p {
+    font-family: Arial;
+    color: darkgreen;
+}

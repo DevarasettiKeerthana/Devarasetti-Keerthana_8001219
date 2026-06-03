@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration Form</title>
+    <style>
+        body{
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        h1{
+            color: darkblue;
+        }
+        form{
+            background-color: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 5px;
+        }
+        input, select{
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+        button{
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .error{
+            color: red;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        #successMessage{
+            color: green;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Event Registration</h1>
+    <form id="registrationForm">
+        <label>Name</label>
+        <input type="text" name="username">
+        <div id="nameError" class="error"></div>
+        <label>Email</label>
+        <input type="email" name="email">
+        <div id="emailError" class="error"></div>
+        <label>Select Event</label>
+        <select name="event">
+            <option value="">Choose Event</option>
+            <option value="Music Concert">Music Concert</option>
+            <option value="Tech Seminar">Tech Seminar</option>
+            <option value="Dance Show">Dance Show</option>
+        </select>
+        <div id="eventError" class="error"></div>
+        <button type="submit">Register</button>
+    </form>
+    <div id="successMessage"></div>
+    <script src="main11.js"></script>
+</body>
+</html>

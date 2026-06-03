@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Community Event Portal</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:20px;
+background:#f4f4f4;
+}
+
+nav{
+background:#333;
+padding:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-right:15px;
+}
+
+#welcomeBanner{
+background:blue;
+color:white;
+padding:15px;
+text-align:center;
+font-size:24px;
+}
+
+.highlight{
+background:yellow;
+padding:3px;
+}
+
+table{
+border-collapse:collapse;
+margin-top:20px;
+}
+
+td{
+padding:10px;
+text-align:center;
+}
+
+.gallery{
+width:200px;
+height:150px;
+border:3px solid black;
+cursor:pointer;
+}
+
+form{
+background:white;
+padding:20px;
+width:450px;
+border-radius:10px;
+box-shadow:0 0 5px gray;
+}
+
+input,select,textarea{
+width:100%;
+padding:8px;
+margin-bottom:10px;
+}
+
+button{
+padding:10px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#location{
+margin-top:10px;
+font-weight:bold;
+}
+
+video{
+width:500px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#contact">Contact</a>
+<a href="help.html" target="_blank">Help</a>
+</nav>
+
+<!-- Main -->
+<main>
+
+<div id="welcomeBanner">
+Welcome to Local Community Event Portal
+</div>
+
+<p>
+<span style="color:red;font-weight:bold;">
+Special Offer: Free Registration for First 50 Users
+</span>
+</p>
+
+<section id="home">
+<h2 class="highlight">Home</h2>
+<p>Welcome to the community portal.</p>
+</section>
+
+<section id="events">
+<h2 class="highlight">Events</h2>
+<p>View and register for local events.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p class="highlight">community@portal.com</p>
+</section>
+
+<h2>Community Event Gallery</h2>
+
+<table border="1">
+<tr>
+<td>
+<img src="https://picsum.photos/200/150?1"
+class="gallery"
+alt="Event1"
+title="Sports Event"
+ondblclick="enlarge(this)">
+<br>Sports Event
+</td>
+
+<td>
+<img src="https://picsum.photos/200/150?2"
+class="gallery"
+alt="Event2"
+title="Music Event"
+ondblclick="enlarge(this)">
+<br>Music Event
+</td>
+
+<td>
+<img src="https://picsum.photos/200/150?3"
+class="gallery"
+alt="Event3"
+title="Workshop"
+ondblclick="enlarge(this)">
+<br>Workshop
+</td>
+</tr>
+
+<tr>
+<td>
+<img src="https://picsum.photos/200/150?4"
+class="gallery"
+alt="Event4"
+title="Food Festival"
+ondblclick="enlarge(this)">
+<br>Food Festival
+</td>
+
+<td>
+<img src="https://picsum.photos/200/150?5"
+class="gallery"
+alt="Event5"
+title="Art Show"
+ondblclick="enlarge(this)">
+<br>Art Show
+</td>
+
+<td>
+<img src="https://picsum.photos/200/150?6"
+class="gallery"
+alt="Event6"
+title="Volunteer Event"
+ondblclick="enlarge(this)">
+<br>Volunteer Event
+</td>
+</tr>
+</table>
+
+<h2>Event Registration Form</h2>
+
+<form id="eventForm" onsubmit="registerEvent(event)">
+
+<input type="text"
+placeholder="Enter Name"
+required
+autofocus>
+
+<input type="email"
+placeholder="Enter Email"
+required>
+
+<input type="text"
+id="phone"
+placeholder="Enter Phone Number"
+onblur="validatePhone()">
+
+<input type="date" required>
+
+<select id="eventType" onchange="showFee()">
+<option value="">Select Event</option>
+<option value="100">Workshop</option>
+<option value="200">Seminar</option>
+<option value="300">Festival</option>
+</select>
+
+<p id="feeDisplay"></p>
+
+<textarea
+id="feedback"
+placeholder="Enter Message"
+onkeyup="countCharacters()">
+</textarea>
+
+<p>Characters: <span id="count">0</span></p>
+
+<button type="submit" onclick="confirmSubmission()">
+Register
+</button>
+
+<br><br>
+
+<output id="outputMessage"></output>
+
+</form>
+
+<h2>Video Invite</h2>
+
+<video controls oncanplay="videoReady()">
+<source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+</video>
+
+<p id="videoMsg"></p>
+
+<h2>User Preferences</h2>
+
+<button onclick="savePreference()">
+Save Preference
+</button>
+
+<button onclick="clearPreferences()">
+Clear Preferences
+</button>
+
+<h2>Find Nearby Events</h2>
+
+<button onclick="findLocation()">
+Find Nearby Events
+</button>
+
+<p id="location"></p>
+
+</main>
+
+<!-- Footer -->
+<footer>
+<hr>
+<p>&copy; 2026 Local Community Event Portal</p>
+</footer>
+
+<script>
+
+console.log("Portal Loaded");
+
+function validatePhone(){
+let phone=document.getElementById("phone").value;
+
+if(phone.length!==10){
+alert("Phone number must contain 10 digits");
+}
+}
+
+function showFee(){
+let fee=document.getElementById("eventType").value;
+document.getElementById("feeDisplay").innerHTML=
+"Selected Event Fee: ₹"+fee;
+}
+
+function confirmSubmission(){
+alert("Register button clicked");
+}
+
+function registerEvent(event){
+event.preventDefault();
+
+document.getElementById("outputMessage").innerHTML=
+"Registration Successful";
+}
+
+function enlarge(img){
+img.style.width="350px";
+img.style.height="250px";
+}
+
+function countCharacters(){
+let text=document.getElementById("feedback").value;
+document.getElementById("count").innerHTML=text.length;
+}
+
+function videoReady(){
+document.getElementById("videoMsg").innerHTML=
+"Video ready to play";
+}
+
+function savePreference(){
+let value=document.getElementById("eventType").value;
+
+localStorage.setItem("eventPreference",value);
+sessionStorage.setItem("sessionEvent",value);
+
+alert("Preference Saved");
+}
+
+window.onload=function(){
+
+let saved=localStorage.getItem("eventPreference");
+
+if(saved){
+document.getElementById("eventType").value=saved;
+showFee();
+}
+}
+
+function clearPreferences(){
+localStorage.clear();
+sessionStorage.clear();
+
+alert("Preferences Cleared");
+}
+
+function findLocation(){
+
+const options={
+enableHighAccuracy:true,
+timeout:5000,
+maximumAge:0
+};
+
+navigator.geolocation.getCurrentPosition(
+success,
+error,
+options
+);
+
+function success(position){
+document.getElementById("location").innerHTML=
+"Latitude: "+
+position.coords.latitude+
+"<br>Longitude: "+
+position.coords.longitude;
+}
+
+function error(err){
+document.getElementById("location").innerHTML=
+"Location Error: "+err.message;
+}
+}
+
+window.onbeforeunload=function(){
+return "Your form may not be saved.";
+};
+
+</script>
+
+</body>
+</html>

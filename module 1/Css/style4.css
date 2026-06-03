@@ -1,0 +1,30 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dfefff;
+    background-image: url("city-bg.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+header {
+    background: linear-gradient(to right, #003366, #0066cc);
+    color: #ffffff;
+    text-align: center;
+    padding: 25px;
+}
+section {
+    margin: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+}
+h2 {
+    background: linear-gradient(to right, #ff9900, #ffcc00);
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 5px;
+}
+p {
+    color: #333333;
+}

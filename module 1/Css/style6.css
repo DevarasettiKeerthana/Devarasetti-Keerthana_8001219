@@ -1,0 +1,43 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+nav {
+    background-color: #003366;
+    padding: 15px;
+}
+.menu {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+.menu li {
+    display: inline;
+    margin-right: 20px;
+    padding: 5px;
+}
+.menu a:link {
+    color: white;
+    text-decoration: none;
+}
+.menu a:visited {
+    color: lightgray;
+}
+.menu a:hover {
+    color: yellow;
+    text-decoration: underline;
+}
+.menu a:active {
+    color: red;
+}
+.event-list {
+    list-style-type: square;
+    list-style-position: inside;
+    margin: 20px;
+    padding: 10px;
+}
+.event-list li {
+    padding: 10px;
+    margin: 5px 0;
+}

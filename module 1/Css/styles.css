@@ -1,0 +1,14 @@
+/* Heading styles*/
+.heading {
+    color: green;
+    text-align: center;
+}
+
+
+/* Paragraph styles */
+
+.paragraph {
+    font-size: 20px;
+    color: blue;
+    text-align: center;
+}
